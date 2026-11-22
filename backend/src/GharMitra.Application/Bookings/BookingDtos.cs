@@ -24,25 +24,11 @@ public record BookingDto(
     decimal TotalAmount,
     string Status,
     string PaymentStatus,
-    string? ProfessionalName);
+    string? ProfessionalName,
+    double? ProfessionalLatitude,
+    double? ProfessionalLongitude,
+    bool IsTest = false);
 
 public record AssignBookingRequest(Guid ProfessionalId);
 
 public record AdminProfessionalDto(Guid Id, string FullName, string City, bool IsVerified, bool IsAvailable, decimal Rating);
-
-public record BookingDto(
-    Guid Id,
-    string BookingNumber,
-    string ServiceName,
-    DateTime ScheduledStartUtc,
-    int DurationMinutes,
-    string AddressLine,
-    string City,
-    decimal TotalAmount,
-    string Status,
-    string PaymentStatus,
-    string? ProfessionalName,
-    double? ProfessionalLatitude,  // <-- NEW
-    double? ProfessionalLongitude  // <-- NEW
-    bool IsTest = false);    // ← ADD THIS
-);
