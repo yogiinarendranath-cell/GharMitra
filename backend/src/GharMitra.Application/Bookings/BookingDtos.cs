@@ -1,3 +1,4 @@
+
 using GharMitra.Domain.Enums;
 
 namespace GharMitra.Application.Bookings;
@@ -10,6 +11,12 @@ public record CreateBookingRequest(
     string City,
     string? Pincode,
     string? Notes);
+
+public record RefundResultDto(
+    bool Success,
+    decimal AmountRefunded,
+    string Reason,
+    string Message);
 
 public record CancelBookingRequest(string? Reason);
 
@@ -27,8 +34,19 @@ public record BookingDto(
     string? ProfessionalName,
     double? ProfessionalLatitude,
     double? ProfessionalLongitude,
+    decimal? RefundAmount,
+    DateTime? RefundedAtUtc,
+    string? RefundReason,
     bool IsTest = false);
 
 public record AssignBookingRequest(Guid ProfessionalId);
 
-public record AdminProfessionalDto(Guid Id, string FullName, string City, bool IsVerified, bool IsAvailable, decimal Rating);
+public record AdminProfessionalDto(
+    Guid Id,
+    string FullName,
+    string City,
+    bool IsVerified,
+    bool IsAvailable,
+    decimal Rating);
+
+public record RefundRequest(string Reason);
