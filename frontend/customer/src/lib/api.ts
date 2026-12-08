@@ -44,6 +44,11 @@ export type BookingDto = {
   professionalName: string | null;
   professionalLatitude: number | null;
   professionalLongitude: number | null;
+  recurrenceGroupId?: string | null;
+  isRecurring?: boolean;
+  recurrenceRule?: string | null;
+  recurrenceIndex?: number;
+  recurrenceCount?: number;
 };
 
 // ───── Referral types ─────
@@ -142,8 +147,20 @@ export const api = {
     }),
 
   services: () => request<ServiceCategoryDto[]>("/api/services"),
-  createBooking: (body: unknown) =>
+  
+  createBooking: (body: {
+    serviceId: string;
+    scheduledStartUtc: string;
+    durationMinutes: number;
+    addressLine: string;
+    city: string;
+    pincode?: string;
+    notes?: string;
+    recurrenceRule?: "Weekly" | "BiWeekly" | "Monthly";
+    recurrenceCount?: number;
+  }) =>
     request<BookingDto>("/api/bookings", { method: "POST", body: JSON.stringify(body) }),
+
   myBookings: () => request<BookingDto[]>("/api/bookings/my"),
   cancelBooking: (id: string, reason?: string) =>
     request<BookingDto>(`/api/bookings/${id}/cancel`, {

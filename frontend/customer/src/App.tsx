@@ -62,6 +62,8 @@ export default function App() {
     const pad = (n: number) => String(n).padStart(2, "0");
     return `${future.getFullYear()}-${pad(future.getMonth() + 1)}-${pad(future.getDate())}T${pad(future.getHours())}:${pad(future.getMinutes())}`;
   });
+  const [recurrenceRule, setRecurrenceRule] = useState<"" | "Weekly" | "BiWeekly" | "Monthly">("");
+  const [recurrenceCount, setRecurrenceCount] = useState(4);
 
   useEffect(() => {
     let retries = 0;
@@ -103,8 +105,34 @@ export default function App() {
     e.preventDefault(); if (!selectedService) return setError("Select a service.");
     setError(null);
     try {
-      await api.createBooking({ serviceId: selectedService.id, scheduledStartUtc: new Date(scheduledAt).toISOString(), durationMinutes: selectedService.durationMinutes, addressLine: address, city, pincode: "411045", notes: "Please ring the bell." });
-      setBookings(await api.myBookings()); setSelectedService(null);
+      const payload: {
+        serviceId: string;
+        scheduledStartUtc: string;
+        durationMinutes: number;
+        addressLine: string;
+        city: string;
+        pincode?: string;
+        notes?: string;
+        recurrenceRule?: "Weekly" | "BiWeekly" | "Monthly";
+        recurrenceCount?: number;
+      } = {
+        serviceId: selectedService.id,
+        scheduledStartUtc: new Date(scheduledAt).toISOString(),
+        durationMinutes: selectedService.durationMinutes,
+        addressLine: address,
+        city,
+        pincode: "411045",
+        notes: "Please ring the bell.",
+      };
+      if (recurrenceRule) {
+        payload.recurrenceRule = recurrenceRule;
+        payload.recurrenceCount = recurrenceCount;
+      }
+      await api.createBooking(payload);
+      setBookings(await api.myBookings());
+      setSelectedService(null);
+      setRecurrenceRule("");
+      setRecurrenceCount(4);
     } catch (err) { setError((err as Error).message); }
   }
 
@@ -251,6 +279,11 @@ export default function App() {
               <div className="booking-info">
                 <h4>{b.serviceName}</h4>
                 <div className="booking-meta">₹{b.totalAmount} • {new Date(b.scheduledStartUtc).toLocaleString()}</div>
+                {b.isRecurring && b.recurrenceRule && (
+                  <div style={{ fontSize: "0.8rem", color: "var(--primary)", fontWeight: 600, marginTop: "4px" }}>
+                    🔁 {b.recurrenceRule} · Visit {b.recurrenceIndex} of {b.recurrenceCount}
+                  </div>
+                )}
                 {b.refundedAtUtc && (<div style={{ fontSize: "0.8rem", color: "#059669", fontWeight: 600, marginTop: "4px" }}>↩ Refunded ₹{b.refundAmount?.toFixed(2)} • {new Date(b.refundedAtUtc).toLocaleDateString()}</div>)}
                 <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", marginTop: "0.5rem" }}>
                   <span className={`badge badge-${b.status.toLowerCase()}`}>{b.status}</span>
@@ -309,6 +342,30 @@ export default function App() {
               </div>
               <div><label style={{ fontSize: "0.9rem", fontWeight: 500, display: "block", marginBottom: "0.5rem" }}>Address</label><input value={address} onChange={e => setAddress(e.target.value)} required /></div>
               <div><label style={{ fontSize: "0.9rem", fontWeight: 500, display: "block", marginBottom: "0.5rem" }}>When?</label><input type="datetime-local" value={scheduledAt} onChange={e => setScheduledAt(e.target.value)} required /></div>
+              <div>
+                <label style={{ fontSize: "0.9rem", fontWeight: 500, display: "block", marginBottom: "0.5rem" }}>Repeat</label>
+                <select
+                  value={recurrenceRule}
+                  onChange={e => {
+                    const v = e.target.value as "" | "Weekly" | "BiWeekly" | "Monthly";
+                    setRecurrenceRule(v);
+                    setRecurrenceCount(v === "Monthly" ? 3 : 4);
+                  }}
+                  style={{ width: "100%", padding: "0.6rem", border: "1px solid var(--border)", borderRadius: "6px", fontSize: "0.95rem" }}
+                >
+                  <option value="">One-time booking</option>
+                  <option value="Weekly">Weekly × 4 sessions</option>
+                  <option value="BiWeekly">Bi-weekly × 4 sessions</option>
+                  <option value="Monthly">Monthly × 3 sessions</option>
+                </select>
+                {recurrenceRule && (
+                  <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", marginTop: "0.4rem" }}>
+                    Creates {recurrenceCount} bookings — same service & address,{" "}
+                    {recurrenceRule === "Weekly" ? "every 7 days" : recurrenceRule === "BiWeekly" ? "every 14 days" : "every 30 days"}.
+                    You can cancel individual future bookings.
+                  </p>
+                )}
+              </div>
               <button type="submit" className="btn-primary" style={{ padding: "1rem", marginTop: "0.5rem" }}>Confirm Booking</button>
             </form>
           </div>
