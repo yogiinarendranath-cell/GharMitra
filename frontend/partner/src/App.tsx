@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./App.css";
 import { partnerApi, setToken, type AuthResponse, type Profile, type Assignment, type Earnings, type VerificationStatus } from "./lib/api";
 import SocialLinks from "./SocialLinks";
+import ForgotPassword from "./ForgotPassword";
 
 type Tab = "jobs" | "earnings" | "verification";
 
@@ -27,12 +28,13 @@ export default function App() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showForgot, setShowForgot] = useState(false);
 
   async function refreshAll() {
     setProfile(await partnerApi.me());
     setAssignments(await partnerApi.assignments());
     setEarnings(await partnerApi.earnings());
-    try { setVerification(await partnerApi.getVerificationStatus()); } catch { /* ignore */ }
+    try { setVerification(await partnerApi.getVerificationStatus()); } catch { }
   }
 
   async function login(e: React.FormEvent) {
@@ -85,21 +87,32 @@ export default function App() {
   }
 
   if (!session) {
+    const hasToken = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("token");
     return (
       <div className="app-container">
         <header className="app-header"><div className="header-inner"><a href="#" className="logo">🏠 GharMitra Partner</a></div></header>
         <main>
-          <div className="card" style={{ maxWidth: 400, margin: "4rem auto" }}>
-            <h1 style={{ marginBottom: "1.5rem", textAlign: "center" }}>Partner Portal</h1>
-            <form onSubmit={login} style={{ display: "grid", gap: "1rem" }}>
-              <input value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" required />
-              <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" required />
-              <button type="submit" className="btn-primary" disabled={busy} style={{ padding: "0.8rem" }}>
-                {busy ? "Signing in..." : "Sign in"}
-              </button>
-            </form>
-            {error && <p style={{ color: "var(--danger)", marginTop: "1rem" }}>{error}</p>}
-          </div>
+          {showForgot || hasToken ? (
+            <ForgotPassword onBack={() => {
+              setShowForgot(false);
+              window.history.replaceState({}, document.title, window.location.pathname);
+            }} />
+          ) : (
+            <div className="card" style={{ maxWidth: 400, margin: "4rem auto" }}>
+              <h1 style={{ marginBottom: "1.5rem", textAlign: "center" }}>Partner Portal</h1>
+              <form onSubmit={login} style={{ display: "grid", gap: "1rem" }}>
+                <input value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" required />
+                <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" required />
+                <p style={{ textAlign: "right", margin: 0, fontSize: "0.85rem" }}>
+                  <span style={{ color: "var(--primary)", cursor: "pointer", fontWeight: 600 }} onClick={() => setShowForgot(true)}>Forgot Password?</span>
+                </p>
+                <button type="submit" className="btn-primary" disabled={busy} style={{ padding: "0.8rem" }}>
+                  {busy ? "Signing in..." : "Sign in"}
+                </button>
+              </form>
+              {error && <p style={{ color: "var(--danger)", marginTop: "1rem" }}>{error}</p>}
+            </div>
+          )}
         </main>
         <footer className="app-footer"><div className="footer-inner">🏠 GharMitra Partner</div></footer>
       </div>
@@ -134,7 +147,7 @@ export default function App() {
                 {(profile?.fullName ?? "P").charAt(0).toUpperCase()}
               </div>
               <div style={{ lineHeight: 1.2 }}>
-                <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>{profile?.fullName} {profile?.rating ? `⭐ ${profile.rating.toFixed(1)}` : ""}</div>
+                <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>{profile?.fullName} {profile?.rating ? ("⭐ " + profile.rating.toFixed(1)) : ""}</div>
                 <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>{profile?.city}</div>
               </div>
             </div>
@@ -339,7 +352,7 @@ export default function App() {
                   return (
                     <div key={day.date} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", height: "100%" }}>
                       <div style={{ fontSize: "0.7rem", color: "var(--text-muted)", marginBottom: "4px" }}>₹{day.amount}</div>
-                      <div style={{ width: "100%", height: `${Math.max(height, 3)}%`, background: day.amount > 0 ? "var(--success)" : "var(--border)", borderRadius: "4px 4px 0 0" }} />
+                      <div style={{ width: "100%", height: Math.max(height, 3) + "%", background: day.amount > 0 ? "var(--success)" : "var(--border)", borderRadius: "4px 4px 0 0" }} />
                       <div style={{ fontSize: "0.7rem", color: "var(--text-muted)", marginTop: "4px" }}>
                         {new Date(day.date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })}
                       </div>

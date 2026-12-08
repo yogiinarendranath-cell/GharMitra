@@ -65,6 +65,8 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
 export const partnerApi = {
   login: (body: unknown) => request<AuthResponse>("/api/auth/login", { method: "POST", body: JSON.stringify(body) }),
+  forgotPassword: (email: string) => request<{ message: string }>("/api/auth/forgot-password", { method: "POST", body: JSON.stringify({ email }) }),
+  resetPassword: (token: string, newPassword: string) => request<{ message: string }>("/api/auth/reset-password", { method: "POST", body: JSON.stringify({ token, newPassword }) }),
   me: () => request<Profile>("/api/partner/me"),
   assignments: () => request<Assignment[]>("/api/partner/assignments"),
   earnings: () => request<Earnings>("/api/partner/earnings"),

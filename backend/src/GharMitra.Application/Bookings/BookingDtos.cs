@@ -3,6 +3,8 @@ using GharMitra.Domain.Enums;
 
 namespace GharMitra.Application.Bookings;
 
+public record RefundRequest(string Reason);
+
 public record CreateBookingRequest(
     Guid ServiceId,
     DateTime ScheduledStartUtc,
@@ -48,5 +50,3 @@ public record AdminProfessionalDto(
     bool IsVerified,
     bool IsAvailable,
     decimal Rating);
-
-public record RefundRequest(string Reason);
