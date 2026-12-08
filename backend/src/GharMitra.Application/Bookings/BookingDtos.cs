@@ -1,4 +1,3 @@
-
 using GharMitra.Domain.Enums;
 
 namespace GharMitra.Application.Bookings;
@@ -12,7 +11,9 @@ public record CreateBookingRequest(
     string AddressLine,
     string City,
     string? Pincode,
-    string? Notes);
+    string? Notes,
+    string? RecurrenceRule = null,   // "Weekly" | "BiWeekly" | "Monthly" — null = one-time
+    int RecurrenceCount = 1);        // 1-12, only used if RecurrenceRule is not null
 
 public record RefundResultDto(
     bool Success,
@@ -39,6 +40,11 @@ public record BookingDto(
     decimal? RefundAmount,
     DateTime? RefundedAtUtc,
     string? RefundReason,
+    Guid? RecurrenceGroupId,
+    bool IsRecurring,
+    string? RecurrenceRule,
+    int RecurrenceIndex,
+    int RecurrenceCount,
     bool IsTest = false);
 
 public record AssignBookingRequest(Guid ProfessionalId);

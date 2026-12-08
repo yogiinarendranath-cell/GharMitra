@@ -66,6 +66,9 @@ namespace GharMitra.Infrastructure.Persistence.Migrations
                     b.Property<int>("DurationMinutes")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("IsRecurring")
+                        .HasColumnType("boolean");
+
                     b.Property<bool>("IsTest")
                         .HasColumnType("boolean");
 
@@ -95,6 +98,18 @@ namespace GharMitra.Infrastructure.Persistence.Migrations
                     b.Property<string>("RazorpayPaymentId")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
+
+                    b.Property<int>("RecurrenceCount")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("RecurrenceGroupId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("RecurrenceIndex")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("RecurrenceRule")
+                        .HasColumnType("text");
 
                     b.Property<decimal?>("RefundAmount")
                         .HasColumnType("numeric");

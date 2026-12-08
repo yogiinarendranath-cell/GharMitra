@@ -1,4 +1,3 @@
-
 using GharMitra.Application.Common.Interfaces;
 using GharMitra.Application.Common.Notifications;
 using GharMitra.Domain.Entities;
@@ -62,35 +61,81 @@ public class BookingService : IBookingService
 
         var total = Math.Round(service.BasePrice * units, 2);
 
-        var booking = new Booking
+        // ─── Recurring bookings logic ───
+        var recurrenceRule = string.IsNullOrWhiteSpace(r.RecurrenceRule)
+            ? null
+            : r.RecurrenceRule.Trim();
+
+        var recurrenceCount = r.RecurrenceCount;
+
+        if (recurrenceRule != null && recurrenceRule != "Weekly" &&
+            recurrenceRule != "BiWeekly" && recurrenceRule != "Monthly")
+            throw new InvalidOperationException(
+                "RecurrenceRule must be 'Weekly', 'BiWeekly', or 'Monthly'.");
+
+        if (recurrenceRule != null && (recurrenceCount < 2 || recurrenceCount > 12))
+            throw new InvalidOperationException(
+                "RecurrenceCount must be between 2 and 12 for recurring bookings.");
+
+        var isRecurring = recurrenceRule != null;
+        var recurrenceGroupId = isRecurring ? Guid.NewGuid() : (Guid?)null;
+
+        var daysBetween = recurrenceRule switch
         {
-            BookingNumber = $"GM-{DateTime.UtcNow:yyMMddHHmmss}-{Random.Shared.Next(100, 999)}",
-            CustomerId = customer.Id,
-            ServiceId = service.Id,
-            ScheduledStartUtc = r.ScheduledStartUtc.ToUniversalTime(),
-            DurationMinutes = duration,
-            AddressLine = r.AddressLine.Trim(),
-            City = r.City.Trim(),
-            Pincode = r.Pincode?.Trim(),
-            Notes = r.Notes?.Trim(),
-            TotalAmount = total,
-            Status = BookingStatus.Pending
+            "Weekly" => 7,
+            "BiWeekly" => 14,
+            "Monthly" => 30,
+            _ => 0
         };
 
-        _db.Bookings.Add(booking);
+        var totalCount = isRecurring ? recurrenceCount : 1;
+        var bookings = new List<Booking>();
+
+        for (int i = 0; i < totalCount; i++)
+        {
+            var scheduledStart = r.ScheduledStartUtc.ToUniversalTime()
+                .AddDays(daysBetween * i);
+
+            var booking = new Booking
+            {
+                BookingNumber = $"GM-{DateTime.UtcNow:yyMMddHHmmss}-{Random.Shared.Next(100, 999)}",
+                CustomerId = customer.Id,
+                ServiceId = service.Id,
+                ScheduledStartUtc = scheduledStart,
+                DurationMinutes = duration,
+                AddressLine = r.AddressLine.Trim(),
+                City = r.City.Trim(),
+                Pincode = r.Pincode?.Trim(),
+                Notes = r.Notes?.Trim(),
+                TotalAmount = total,
+                Status = BookingStatus.Pending,
+                IsRecurring = isRecurring,
+                RecurrenceGroupId = recurrenceGroupId,
+                RecurrenceRule = recurrenceRule,
+                RecurrenceIndex = i + 1,
+                RecurrenceCount = totalCount
+            };
+
+            bookings.Add(booking);
+            _db.Bookings.Add(booking);
+        }
+
         await _db.SaveChangesAsync(ct);
+
+        // Notify only for the first booking (customer gets the main confirmation)
+        var first = bookings[0];
 
         await _notifier.NotifyAsync(
             BookingEventType.Created,
             new BookingNotificationDto(
-                booking.Id,
-                booking.BookingNumber,
+                first.Id,
+                first.BookingNumber,
                 service.Name,
-                booking.Status.ToString(),
-                booking.AddressLine,
-                booking.City,
-                booking.TotalAmount,
-                booking.ScheduledStartUtc,
+                first.Status.ToString(),
+                first.AddressLine,
+                first.City,
+                first.TotalAmount,
+                first.ScheduledStartUtc,
                 null,
                 customerUserId,
                 null,
@@ -98,22 +143,28 @@ public class BookingService : IBookingService
             ct);
 
         return new BookingDto(
-            booking.Id,
-            booking.BookingNumber,
+            first.Id,
+            first.BookingNumber,
             service.Name,
-            booking.ScheduledStartUtc,
-            booking.DurationMinutes,
-            booking.AddressLine,
-            booking.City,
-            booking.TotalAmount,
-            booking.Status.ToString(),
-            booking.PaymentStatus.ToString(),
+            first.ScheduledStartUtc,
+            first.DurationMinutes,
+            first.AddressLine,
+            first.City,
+            first.TotalAmount,
+            first.Status.ToString(),
+            first.PaymentStatus.ToString(),
             null,
             null,
             null,
-            booking.RefundAmount,
-            booking.RefundedAtUtc,
-            booking.RefundReason);
+            first.RefundAmount,
+            first.RefundedAtUtc,
+            first.RefundReason,
+            first.RecurrenceGroupId,
+            first.IsRecurring,
+            first.RecurrenceRule,
+            first.RecurrenceIndex,
+            first.RecurrenceCount,
+            first.IsTest);
     }
 
     public async Task<List<BookingDto>> GetMyAsync(
@@ -138,18 +189,18 @@ public class BookingService : IBookingService
                 b.TotalAmount,
                 b.Status.ToString(),
                 b.PaymentStatus.ToString(),
-                b.Assignment == null
-                    ? null
-                    : b.Assignment.Professional.User.FullName,
-                b.Assignment == null
-                    ? null
-                    : b.Assignment.Professional.Latitude,
-                b.Assignment == null
-                    ? null
-                    : b.Assignment.Professional.Longitude,
+                b.Assignment == null ? null : b.Assignment.Professional.User.FullName,
+                b.Assignment == null ? null : b.Assignment.Professional.Latitude,
+                b.Assignment == null ? null : b.Assignment.Professional.Longitude,
                 b.RefundAmount,
                 b.RefundedAtUtc,
-                b.RefundReason))
+                b.RefundReason,
+                b.RecurrenceGroupId,
+                b.IsRecurring,
+                b.RecurrenceRule,
+                b.RecurrenceIndex,
+                b.RecurrenceCount,
+                b.IsTest))
             .ToListAsync(ct);
     }
 
@@ -170,18 +221,18 @@ public class BookingService : IBookingService
                 b.TotalAmount,
                 b.Status.ToString(),
                 b.PaymentStatus.ToString(),
-                b.Assignment == null
-                    ? null
-                    : b.Assignment.Professional.User.FullName,
-                b.Assignment == null
-                    ? null
-                    : b.Assignment.Professional.Latitude,
-                b.Assignment == null
-                    ? null
-                    : b.Assignment.Professional.Longitude,
+                b.Assignment == null ? null : b.Assignment.Professional.User.FullName,
+                b.Assignment == null ? null : b.Assignment.Professional.Latitude,
+                b.Assignment == null ? null : b.Assignment.Professional.Longitude,
                 b.RefundAmount,
                 b.RefundedAtUtc,
-                b.RefundReason))
+                b.RefundReason,
+                b.RecurrenceGroupId,
+                b.IsRecurring,
+                b.RecurrenceRule,
+                b.RecurrenceIndex,
+                b.RecurrenceCount,
+                b.IsTest))
             .ToListAsync(ct);
     }
 
@@ -319,7 +370,13 @@ public class BookingService : IBookingService
             booking.Assignment?.Professional.Longitude,
             booking.RefundAmount,
             booking.RefundedAtUtc,
-            booking.RefundReason);
+            booking.RefundReason,
+            booking.RecurrenceGroupId,
+            booking.IsRecurring,
+            booking.RecurrenceRule,
+            booking.RecurrenceIndex,
+            booking.RecurrenceCount,
+            booking.IsTest);
     }
 
     public async Task<BookingDto> RescheduleAsync(
@@ -399,7 +456,13 @@ public class BookingService : IBookingService
             booking.Assignment?.Professional.Longitude,
             booking.RefundAmount,
             booking.RefundedAtUtc,
-            booking.RefundReason);
+            booking.RefundReason,
+            booking.RecurrenceGroupId,
+            booking.IsRecurring,
+            booking.RecurrenceRule,
+            booking.RecurrenceIndex,
+            booking.RecurrenceCount,
+            booking.IsTest);
     }
 
     public async Task<RefundResultDto> RefundAsync(
@@ -481,7 +544,7 @@ public class BookingService : IBookingService
         booking.RefundAmount = refundAmount;
         booking.RefundedAtUtc = DateTime.UtcNow;
         booking.RefundReason =
-            $"{reason.Trim()} ({refundReasonLabel}) â€” Razorpay refund ID: {refundId}";
+            $"{reason.Trim()} ({refundReasonLabel}) — Razorpay refund ID: {refundId}";
         booking.UpdatedAtUtc = DateTime.UtcNow;
 
         await _db.SaveChangesAsync(ct);
@@ -490,7 +553,7 @@ public class BookingService : IBookingService
             true,
             refundAmount,
             "success",
-            $"â‚¹{refundAmount} refunded successfully. {refundReasonLabel}.");
+            $"₹{refundAmount} refunded successfully. {refundReasonLabel}.");
     }
 
     public async Task<RefundResultDto> AdminRefundAsync(
@@ -540,7 +603,7 @@ public class BookingService : IBookingService
         booking.RefundAmount = refundAmount;
         booking.RefundedAtUtc = DateTime.UtcNow;
         booking.RefundReason =
-            $"[ADMIN] {reason.Trim()} ({refundReasonLabel}) â€” Razorpay refund ID: {refundId}";
+            $"[ADMIN] {reason.Trim()} ({refundReasonLabel}) — Razorpay refund ID: {refundId}";
         booking.UpdatedAtUtc = DateTime.UtcNow;
 
         await _db.SaveChangesAsync(ct);
@@ -549,7 +612,7 @@ public class BookingService : IBookingService
             true,
             refundAmount,
             "success",
-            $"â‚¹{refundAmount} refunded successfully (admin-initiated).");
+            $"₹{refundAmount} refunded successfully (admin-initiated).");
     }
 
     public Task<List<AdminProfessionalDto>> GetProfessionalsAsync(
