@@ -192,7 +192,14 @@ export default function App() {
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1rem" }}>
                     <div>
                       <h3 style={{ marginBottom: "4px" }}>{a.serviceName}</h3>
-                      <div style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>{a.bookingNumber}</div>
+                      <div style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
+  {a.bookingNumber}
+  {a.isRecurring && a.recurrenceRule && (
+    <span style={{ marginLeft: "8px", color: "var(--primary)", fontWeight: 600 }}>
+      🔁 {a.recurrenceRule} · Visit {a.recurrenceIndex} of {a.recurrenceCount}
+    </span>
+  )}
+</div>
                     </div>
                     <div style={{ textAlign: "right" }}>
                       <div style={{ fontSize: "1.3rem", fontWeight: 700, color: "var(--success)" }}>₹{a.totalAmount}</div>
