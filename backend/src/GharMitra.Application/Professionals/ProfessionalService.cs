@@ -44,7 +44,9 @@ public class ProfessionalService : IProfessionalService
                 a.Booking.AddressLine, a.Booking.City, a.Booking.Pincode, a.Booking.Notes,
                 a.Booking.ScheduledStartUtc, a.Booking.DurationMinutes, a.Booking.TotalAmount,
                 a.Booking.Status.ToString(), a.AssignedAtUtc,
-                a.AcceptedAtUtc, a.StartedAtUtc, a.CompletedAtUtc))
+                a.AcceptedAtUtc, a.StartedAtUtc, a.CompletedAtUtc,
+                a.Booking.IsRecurring, a.Booking.RecurrenceRule,
+                a.Booking.RecurrenceIndex, a.Booking.RecurrenceCount))
             .ToListAsync(ct);
     }
 
@@ -189,5 +191,7 @@ public class ProfessionalService : IProfessionalService
             a.Booking.AddressLine, a.Booking.City, a.Booking.Pincode, a.Booking.Notes,
             a.Booking.ScheduledStartUtc, a.Booking.DurationMinutes, a.Booking.TotalAmount,
             a.Booking.Status.ToString(), a.AssignedAtUtc,
-            a.AcceptedAtUtc, a.StartedAtUtc, a.CompletedAtUtc);
+            a.AcceptedAtUtc, a.StartedAtUtc, a.CompletedAtUtc,
+            a.Booking.IsRecurring, a.Booking.RecurrenceRule,
+            a.Booking.RecurrenceIndex, a.Booking.RecurrenceCount);
 }

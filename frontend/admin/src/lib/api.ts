@@ -24,8 +24,12 @@ export type BookingDto = {
   professionalName: string | null;
   refundedAtUtc?: string | null;
   refundAmount?: number | null;
+  recurrenceGroupId?: string | null;
+  isRecurring?: boolean;
+  recurrenceRule?: string | null;
+  recurrenceIndex?: number;
+  recurrenceCount?: number;
 };
-
 export type VerificationStatusDto = {
   professionalId: string;
   status: string;
@@ -63,7 +67,21 @@ export type KpiDto = {
 export type DailyRevenueDto = { date: string; revenue: number; bookings: number };
 export type TopProfessionalDto = { id: string; fullName: string; city: string; totalJobs: number; totalRevenue: number; rating: number; isVerified: boolean };
 export type TopServiceDto = { serviceName: string; bookingCount: number; revenue: number };
-export type RecentBookingDto = { bookingNumber: string; serviceName: string; customerName: string; professionalName: string | null; amount: number; status: string; paymentStatus: string; createdAtUtc: string };
+
+export type RecentBookingDto = {
+  bookingNumber: string;
+  serviceName: string;
+  customerName: string;
+  professionalName: string | null;
+  amount: number;
+  status: string;
+  paymentStatus: string;
+  createdAtUtc: string;
+  isRecurring?: boolean;
+  recurrenceRule?: string | null;
+  recurrenceIndex?: number;
+  recurrenceCount?: number;
+};
 
 export type AnalyticsDto = {
   kpis: KpiDto;

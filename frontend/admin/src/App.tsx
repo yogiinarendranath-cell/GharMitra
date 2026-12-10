@@ -362,7 +362,14 @@ export default function App() {
                     {analytics.recentBookings.map((b, i) => (
                       <tr key={i} style={{ borderTop: "1px solid var(--border)" }}>
                         <td>{b.bookingNumber}</td>
-                        <td>{b.serviceName}</td>
+                        <td>
+                          {b.serviceName}
+                          {b.isRecurring && b.recurrenceRule && (
+                            <div style={{ fontSize: "0.7rem", color: "var(--primary)", fontWeight: 600, marginTop: "2px" }}>
+                              🔁 {b.recurrenceRule} · Visit {b.recurrenceIndex} of {b.recurrenceCount}
+                            </div>
+                          )}
+                        </td>
                         <td>{b.customerName}</td>
                         <td>{b.professionalName ?? "—"}</td>
                         <td align="right">₹{b.amount}</td>
@@ -400,7 +407,14 @@ export default function App() {
                   {bookings.filter(b => !showOnlyRefunded || !!b.refundedAtUtc).filter(b => showTestBookings || !isTestBooking(b)).map(b => (
                     <tr key={b.id}>
                       <td><strong>{b.bookingNumber}</strong><br /><span style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>{b.city}</span></td>
-                      <td>{b.serviceName}</td>
+                      <td>
+                        {b.serviceName}
+                        {b.isRecurring && b.recurrenceRule && (
+                          <div style={{ fontSize: "0.7rem", color: "var(--primary)", fontWeight: 600, marginTop: "2px" }}>
+                            🔁 {b.recurrenceRule} · Visit {b.recurrenceIndex} of {b.recurrenceCount}
+                          </div>
+                        )}
+                      </td>
                       <td>₹{b.totalAmount}</td>
                       <td>
                         <div style={{ display: "flex", flexDirection: "column", gap: "4px", alignItems: "flex-start" }}>

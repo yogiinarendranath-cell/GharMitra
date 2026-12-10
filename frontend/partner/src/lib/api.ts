@@ -19,6 +19,11 @@ export type Assignment = {
   scheduledStartUtc: string; durationMinutes: number; totalAmount: number;
   bookingStatus: string; assignedAtUtc: string;
   acceptedAtUtc: string | null; startedAtUtc: string | null; completedAtUtc: string | null;
+
+  isRecurring?: boolean;
+  recurrenceRule?: string | null;
+  recurrenceIndex?: number;
+  recurrenceCount?: number;
 };
 
 export type Earnings = {

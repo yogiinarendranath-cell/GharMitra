@@ -6,12 +6,29 @@ public record ProfessionalProfileDto(
     DateTime? VerifiedAtUtc, string? VerificationNotes);
 
 public record AssignmentDto(
-    Guid Id, Guid BookingId, string BookingNumber,
-    string ServiceName, string CustomerName, string CustomerPhone,
-    string AddressLine, string City, string? Pincode, string? Notes,
-    DateTime ScheduledStartUtc, int DurationMinutes, decimal TotalAmount,
-    string BookingStatus, DateTime AssignedAtUtc,
-    DateTime? AcceptedAtUtc, DateTime? StartedAtUtc, DateTime? CompletedAtUtc);
+    Guid Id,
+    Guid BookingId,
+    string BookingNumber,
+    string ServiceName,
+    string CustomerName,
+    string CustomerPhone,
+    string AddressLine,
+    string City,
+    string? Pincode,
+    string? Notes,
+    DateTime ScheduledStartUtc,
+    int DurationMinutes,
+    decimal TotalAmount,
+    string BookingStatus,
+    DateTime AssignedAtUtc,
+    DateTime? AcceptedAtUtc,
+    DateTime? StartedAtUtc,
+    DateTime? CompletedAtUtc,
+    bool IsRecurring,
+    string? RecurrenceRule,
+    int RecurrenceIndex,
+    int RecurrenceCount);
+
 
 public record VerifyProfessionalRequest(string? Notes);
 
