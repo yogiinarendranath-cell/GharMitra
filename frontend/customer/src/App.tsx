@@ -53,6 +53,11 @@ export default function App() {
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState("");
 
+  // SOS state
+  const [sosTarget, setSosTarget] = useState<BookingDto | null>(null);
+  const [sosReason, setSosReason] = useState("");
+  const [sosBusy, setSosBusy] = useState(false);
+
   const [catalog, setCatalog] = useState<ServiceCategoryDto[]>([]);
   const [bookings, setBookings] = useState<BookingDto[]>([]);
   const [selectedService, setSelectedService] = useState<ServiceDto | null>(null);
@@ -167,6 +172,22 @@ export default function App() {
     if (!cancelTarget) return;
     try { await api.cancelBooking(cancelTarget.id, reason); setBookings(await api.myBookings()); setCancelTarget(null); }
     catch (err) { setError((err as Error).message); }
+  }
+
+  async function confirmSos() {
+    if (!sosTarget) return;
+    setSosBusy(true);
+    try {
+      await api.triggerSos(sosTarget.id, sosReason || undefined);
+      setBookings(await api.myBookings());
+      setSosTarget(null);
+      setSosReason("");
+      alert("🆘 SOS alert sent. Admin has been notified.");
+    } catch (err) {
+      alert("SOS failed: " + (err as Error).message);
+    } finally {
+      setSosBusy(false);
+    }
   }
 
   async function submitReview(e: React.FormEvent) {
@@ -305,6 +326,15 @@ export default function App() {
                 {b.status === "Completed" && (<button onClick={() => setReviewBookingId(b.id)} className="btn-primary btn-sm">⭐ Rate Job</button>)}
                 {!["Completed", "Cancelled"].includes(b.status) && (<button onClick={() => cancel(b)} className="btn-danger btn-sm">Cancel</button>)}
                 {!["Completed", "Cancelled"].includes(b.status) && b.paymentStatus === "Paid" && (<button onClick={() => openReschedule(b)} className="btn-outline btn-sm" style={{ marginRight: "0.35rem" }}>Reschedule</button>)}
+                {["Assigned", "Accepted", "InProgress"].includes(b.status) && !b.sosTriggeredAtUtc && (
+                  <button onClick={() => { setSosTarget(b); setSosReason(""); }} className="btn-danger btn-sm" style={{ background: "#DC2626", fontWeight: 700 }}>🆘 SOS</button>
+                )}
+                {b.sosTriggeredAtUtc && !b.sosAcknowledgedAtUtc && (
+                  <div style={{ fontSize: "0.75rem", color: "#DC2626", fontWeight: 600, marginTop: "4px" }}>🆘 SOS sent · Waiting for admin</div>
+                )}
+                {b.sosAcknowledgedAtUtc && (
+                  <div style={{ fontSize: "0.75rem", color: "#059669", fontWeight: 600, marginTop: "4px" }}>✅ Admin acknowledged SOS</div>
+                )}
               </div>
             </div>
           ))}
@@ -388,6 +418,29 @@ export default function App() {
         </div>
       )}
       {cancelTarget && (<CancelBookingModal booking={cancelTarget} onConfirm={confirmCancel} onClose={() => setCancelTarget(null)} />)}
+      {sosTarget && (
+        <div className="modal-backdrop" onClick={() => setSosTarget(null)}>
+          <div className="modal-content" onClick={e => e.stopPropagation()} style={{ maxWidth: "480px" }}>
+            <h2 style={{ marginBottom: "0.5rem", color: "#DC2626" }}>🆘 Send SOS Alert?</h2>
+            <p style={{ color: "var(--text-muted)", marginBottom: "1rem", fontSize: "0.9rem" }}>
+              This will notify GharMitra admin immediately with the booking details. Use only in an emergency.
+            </p>
+            <p style={{ fontSize: "0.85rem", color: "var(--text-muted)", marginBottom: "1rem" }}>
+              Booking: {sosTarget.bookingNumber} · {sosTarget.serviceName}
+            </p>
+            <div style={{ marginBottom: "1rem" }}>
+              <label style={{ fontSize: "0.85rem", fontWeight: 500, display: "block", marginBottom: "0.35rem" }}>Reason (optional)</label>
+              <textarea value={sosReason} onChange={e => setSosReason(e.target.value)} placeholder="e.g. Professional not responding, safety concern..." rows={3} style={{ width: "100%", padding: "0.6rem", border: "1px solid var(--border)", borderRadius: "6px", fontFamily: "inherit", fontSize: "0.9rem" }} />
+            </div>
+            <div style={{ display: "flex", gap: "0.5rem" }}>
+              <button onClick={() => setSosTarget(null)} className="btn-outline" disabled={sosBusy} style={{ flex: 1, padding: "0.75rem" }}>Cancel</button>
+              <button onClick={confirmSos} disabled={sosBusy} className="btn-danger" style={{ flex: 1, padding: "0.75rem", background: "#DC2626", color: "white", border: "none", borderRadius: "6px", cursor: "pointer", fontWeight: 700 }}>
+                {sosBusy ? "Sending..." : "🆘 Send SOS"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       <footer className="app-footer">
         <div className="footer-inner">
           <h3>GharMitra</h3>

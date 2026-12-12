@@ -49,6 +49,9 @@ export type BookingDto = {
   recurrenceRule?: string | null;
   recurrenceIndex?: number;
   recurrenceCount?: number;
+  sosTriggeredAtUtc?: string | null;
+  sosReason?: string | null;
+  sosAcknowledgedAtUtc?: string | null;
 };
 
 // ───── Referral types ─────
@@ -185,6 +188,13 @@ export const api = {
     ),
   removeCoupon: (bookingId: string) =>
     request<void>(`/api/bookings/${bookingId}/apply-coupon`, { method: "DELETE" }),
+
+  // ───── SOS ─────
+  triggerSos: (bookingId: string, reason?: string) =>
+    request<{ message: string }>(`/api/bookings/${bookingId}/sos`, {
+      method: "POST",
+      body: JSON.stringify({ reason: reason ?? null }),
+    }),
 
   // ───── Referral endpoints ─────
   myReferralCode: () => request<MyReferralCodeDto>("/api/referrals/my-code"),
