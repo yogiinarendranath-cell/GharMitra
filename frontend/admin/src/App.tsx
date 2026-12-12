@@ -71,6 +71,14 @@ export default function App() {
     finally { setVerifBusy(null); }
   }
 
+  async function acknowledgeSos(bookingId: string) {
+    setError(null);
+    try {
+      await adminApi.acknowledgeSos(bookingId);
+      await refreshAll();
+    } catch (err) { setError((err as Error).message); }
+  }
+
   async function assign(bookingId: string, professionalId: string) {
     setError(null);
     try { await adminApi.assign(bookingId, professionalId); await refreshAll(); }
@@ -129,6 +137,7 @@ export default function App() {
 
   const verifiedPros = pros.filter(p => p.isVerified && p.isAvailable);
   const kpis = analytics?.kpis;
+  const activeSos = bookings.filter(b => b.sosTriggeredAtUtc && !b.sosAcknowledgedAtUtc);
 
   return (
     <div className="app-container">
@@ -145,6 +154,42 @@ export default function App() {
       <main>
         {live && <div className="live-bar">📡 Live: {live}</div>}
         {error && <div style={{ background: "#FEE2E2", color: "#991B1B", padding: "1rem", borderRadius: "8px", marginBottom: "1rem" }}>⚠️ {error}</div>}
+
+        {activeSos.length > 0 && (
+          <div style={{ background: "#FEE2E2", border: "2px solid #DC2626", padding: "1.5rem", borderRadius: "8px", marginBottom: "1.5rem" }}>
+            <h2 style={{ marginBottom: "1rem", color: "#DC2626", fontWeight: 700 }}>
+              🆘 Active SOS Alerts ({activeSos.length})
+            </h2>
+            {activeSos.map(b => (
+              <div key={b.id} style={{ background: "white", padding: "1rem", borderRadius: "6px", marginBottom: "0.5rem", border: "1px solid #FCA5A5" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem" }}>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontWeight: 700, marginBottom: "4px" }}>
+                      {b.bookingNumber} · {b.serviceName}
+                    </div>
+                    <div style={{ fontSize: "0.85rem", color: "#7F1D1D", marginBottom: "4px" }}>
+                      🕒 Triggered: {new Date(b.sosTriggeredAtUtc!).toLocaleString()}
+                    </div>
+                    {b.sosReason && (
+                      <div style={{ fontSize: "0.9rem", color: "#991B1B", fontStyle: "italic" }}>
+                        "{b.sosReason}"
+                      </div>
+                    )}
+                    <div style={{ fontSize: "0.85rem", color: "var(--text-muted)", marginTop: "4px" }}>
+                      Amount: ₹{b.totalAmount} · Status: {b.status}
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => acknowledgeSos(b.id)}
+                    style={{ padding: "0.5rem 1rem", background: "#DC2626", color: "white", border: "none", borderRadius: "6px", cursor: "pointer", fontWeight: 600, fontSize: "0.9rem" }}
+                  >
+                    ✅ Acknowledge
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="nav-tabs-desktop" style={{ display: "flex", gap: "1rem", marginBottom: "2rem" }}>
           <button className={tab === "analytics" ? "btn-primary" : "btn-outline"} onClick={() => setTab("analytics")}>📊 Analytics</button>

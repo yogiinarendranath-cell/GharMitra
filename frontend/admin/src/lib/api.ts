@@ -29,7 +29,11 @@ export type BookingDto = {
   recurrenceRule?: string | null;
   recurrenceIndex?: number;
   recurrenceCount?: number;
+  sosTriggeredAtUtc?: string | null;
+  sosReason?: string | null;
+  sosAcknowledgedAtUtc?: string | null;
 };
+
 export type VerificationStatusDto = {
   professionalId: string;
   status: string;
@@ -152,8 +156,7 @@ export type CouponAnalyticsDto = {
   topCoupons: TopCouponDto[];
 };
 
-
-// â”€â”€â”€â”€â”€ Referral types (admin) â”€â”€â”€â”€â”€
+// ───── Referral types (admin) ─────
 export type AdminReferralListDto = {
   id: string;
   referrerName: string;
@@ -180,6 +183,7 @@ export type ReferralAdminStatsDto = {
   totalRewardsPaid: number;
   topReferrers: TopReferrerDto[];
 };
+
 export const tokenKey = "gm_admin_token";
 
 export function setToken(t: string | null) {
@@ -235,6 +239,10 @@ export const adminApi = {
       `/api/admin/bookings/${bookingId}/refund`,
       { method: "POST", body: JSON.stringify({ reason }) }
     ),
+  acknowledgeSos: (bookingId: string) =>
+    request<{ message: string }>(`/api/admin/bookings/${bookingId}/sos-acknowledge`, {
+      method: "POST",
+    }),
   verify: (professionalId: string, notes?: string) =>
     request<void>(`/api/admin/professionals/${professionalId}/verify`, {
       method: "POST",
@@ -250,13 +258,13 @@ export const adminApi = {
     const qs = q.toString();
     return request<CouponStatsDto>(`/api/admin/coupons/stats${qs ? "?" + qs : ""}`);
   },
-    referrals: () => request<AdminReferralListDto[]>("/api/admin/referrals"),
+  referrals: () => request<AdminReferralListDto[]>("/api/admin/referrals"),
   referralStats: () => request<ReferralAdminStatsDto>("/api/admin/referrals/stats"),
-    couponAnalytics: (days = 30) => {
+  couponAnalytics: (days = 30) => {
     return request<CouponAnalyticsDto>(`/api/admin/coupons/analytics?days=${days}`);
   },
 
-  // â”€â”€â”€ Verification Queue â”€â”€â”€
+  // ───── Verification Queue ─────
   getVerificationQueue: () => request<VerificationStatusDto[]>("/api/admin/verifications/queue"),
   approveVerification: (id: string) =>
     request<VerificationStatusDto>(`/api/admin/verifications/${id}/approve`, { method: "POST" }),
