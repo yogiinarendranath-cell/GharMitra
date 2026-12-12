@@ -14,8 +14,6 @@ public class AdminBookingsController : ControllerBase
 
     /// <summary>
     /// Admin-initiated refund. Refunds any paid booking by ID regardless of owner.
-    /// Uses Guid.Empty as the "acting user" — RefundAsync must handle admin-initiated
-    /// refunds without owner check when the caller is not the booking owner.
     /// </summary>
     [HttpPost("{id:guid}/refund")]
     public async Task<ActionResult<RefundResultDto>> Refund(
@@ -33,6 +31,20 @@ public class AdminBookingsController : ControllerBase
         catch (InvalidOperationException ex)
         {
             return BadRequest(new RefundResultDto(false, 0, "error", ex.Message));
+        }
+    }
+
+    [HttpPost("{id:guid}/sos-acknowledge")]
+    public async Task<IActionResult> AcknowledgeSos(Guid id, CancellationToken ct)
+    {
+        try
+        {
+            await _bookings.AcknowledgeSosAsync(id, ct);
+            return Ok(new { message = "SOS acknowledged." });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
         }
     }
 }

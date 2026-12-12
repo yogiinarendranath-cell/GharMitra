@@ -12,8 +12,8 @@ public record CreateBookingRequest(
     string City,
     string? Pincode,
     string? Notes,
-    string? RecurrenceRule = null,   // "Weekly" | "BiWeekly" | "Monthly" — null = one-time
-    int RecurrenceCount = 1);        // 1-12, only used if RecurrenceRule is not null
+    string? RecurrenceRule = null,
+    int RecurrenceCount = 1);
 
 public record RefundResultDto(
     bool Success,
@@ -45,9 +45,14 @@ public record BookingDto(
     string? RecurrenceRule,
     int RecurrenceIndex,
     int RecurrenceCount,
+    DateTime? SosTriggeredAtUtc,
+    string? SosReason,
+    DateTime? SosAcknowledgedAtUtc,
     bool IsTest = false);
 
 public record AssignBookingRequest(Guid ProfessionalId);
+
+public record SosRequest(string? Reason);
 
 public record AdminProfessionalDto(
     Guid Id,

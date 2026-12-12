@@ -24,6 +24,8 @@ export type Assignment = {
   recurrenceRule?: string | null;
   recurrenceIndex?: number;
   recurrenceCount?: number;
+
+
 };
 
 export type Earnings = {

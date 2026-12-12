@@ -126,6 +126,15 @@ namespace GharMitra.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("ServiceId")
                         .HasColumnType("uuid");
 
+                    b.Property<DateTime?>("SosAcknowledgedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("SosReason")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("SosTriggeredAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<int>("Status")
                         .HasColumnType("integer");
 

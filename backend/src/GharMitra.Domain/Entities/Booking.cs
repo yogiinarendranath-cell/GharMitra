@@ -56,6 +56,11 @@ public class Booking : BaseEntity
     public Guid? AppliedCouponId { get; set; }
     public Coupon? AppliedCoupon { get; set; }
 
+    // ─── SOS (safety) ───
+    public DateTime? SosTriggeredAtUtc { get; set; }
+    public string? SosReason { get; set; }
+    public DateTime? SosAcknowledgedAtUtc { get; set; }
+
     // ─── Test data flag ───
     public bool IsTest { get; set; } = false;
 

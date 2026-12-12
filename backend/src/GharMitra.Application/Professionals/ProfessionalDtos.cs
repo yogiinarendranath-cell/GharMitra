@@ -27,8 +27,10 @@ public record AssignmentDto(
     bool IsRecurring,
     string? RecurrenceRule,
     int RecurrenceIndex,
-    int RecurrenceCount);
-
+    int RecurrenceCount,
+    DateTime? SosTriggeredAtUtc,
+    string? SosReason,
+    DateTime? SosAcknowledgedAtUtc);
 
 public record VerifyProfessionalRequest(string? Notes);
 

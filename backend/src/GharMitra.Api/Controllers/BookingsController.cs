@@ -1,4 +1,3 @@
-
 using System.Security.Claims;
 using GharMitra.Application.Bookings;
 using Microsoft.AspNetCore.Authorization;
@@ -79,6 +78,23 @@ public class BookingsController : ControllerBase
         {
             return BadRequest(
                 new RefundResultDto(false, 0, "error", ex.Message));
+        }
+    }
+
+    [HttpPost("{id:guid}/sos")]
+    public async Task<IActionResult> TriggerSos(
+        Guid id,
+        [FromBody] SosRequest? request,
+        CancellationToken ct)
+    {
+        try
+        {
+            await _bookings.TriggerSosAsync(CurrentUserId, id, request?.Reason, ct);
+            return Ok(new { message = "SOS alert sent. Admin has been notified." });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
         }
     }
 }
