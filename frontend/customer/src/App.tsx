@@ -224,7 +224,7 @@ export default function App() {
         <header className="app-header"><div className="header-inner"><a href="#" className="logo">🏠 GharMitra</a><div className="header-nav"><button className="btn-outline" onClick={() => setMode("login")}>Sign In</button></div></div></header>
         <main>
           <div className="hero-main" style={{
-            background: "linear-gradient(135deg, #FFF5F5 0%, #FFFFFF 50%, #FEF2F2 100%)",
+            background: "linear-gradient(135deg, #FEF2F2 0%, #FFFFFF 40%, #FFF7ED 100%)",
             padding: "4rem 1.5rem 3rem",
             borderRadius: "0 0 24px 24px",
             textAlign: "center",
@@ -233,12 +233,13 @@ export default function App() {
             <div style={{
               display: "inline-block",
               padding: "0.4rem 1rem",
-              background: "#FEE2E2",
-              color: "#DC2626",
+              background: "#FFEDD5",
+              color: "#EA580C",
               borderRadius: "999px",
               fontSize: "0.8rem",
               fontWeight: 600,
-              marginBottom: "1rem"
+              marginBottom: "1rem",
+              border: "1px solid #FED7AA"
             }}>
               ✨ Trusted home services in Pune
             </div>
@@ -250,7 +251,15 @@ export default function App() {
               marginBottom: "1rem",
               color: "#111827"
             }}>
-              Get House Help in <span style={{ color: "#DC2626" }}>10 min</span>
+              Get House Help in{" "}
+              <span style={{
+                background: "linear-gradient(135deg, #DC2626 0%, #EA580C 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text"
+              }}>
+                10 min
+              </span>
             </h1>
             <p style={{
               fontSize: "1rem",
