@@ -223,7 +223,45 @@ export default function App() {
       <div className="app-container">
         <header className="app-header"><div className="header-inner"><a href="#" className="logo">🏠 GharMitra</a><div className="header-nav"><button className="btn-outline" onClick={() => setMode("login")}>Sign In</button></div></div></header>
         <main>
-          <div className="hero-main"><h1>Get House Help in 10 min</h1><p>Trained, verified Experts for House Help, home cleaning, dishwashing, laundry and more, at your door in about 10 minutes.</p></div>
+          <div className="hero-main" style={{
+            background: "linear-gradient(135deg, #FFF5F5 0%, #FFFFFF 50%, #FEF2F2 100%)",
+            padding: "4rem 1.5rem 3rem",
+            borderRadius: "0 0 24px 24px",
+            textAlign: "center",
+            marginBottom: "2rem"
+          }}>
+            <div style={{
+              display: "inline-block",
+              padding: "0.4rem 1rem",
+              background: "#FEE2E2",
+              color: "#DC2626",
+              borderRadius: "999px",
+              fontSize: "0.8rem",
+              fontWeight: 600,
+              marginBottom: "1rem"
+            }}>
+              ✨ Trusted home services in Pune
+            </div>
+            <h1 style={{
+              fontSize: "2.2rem",
+              fontWeight: 800,
+              letterSpacing: "-0.5px",
+              lineHeight: 1.15,
+              marginBottom: "1rem",
+              color: "#111827"
+            }}>
+              Get House Help in <span style={{ color: "#DC2626" }}>10 min</span>
+            </h1>
+            <p style={{
+              fontSize: "1rem",
+              color: "#6B7280",
+              lineHeight: 1.6,
+              maxWidth: "500px",
+              margin: "0 auto"
+            }}>
+              Trained, verified experts for home cleaning, dishwashing, laundry, and more — at your door in about 10 minutes.
+            </p>
+          </div>
           {showForgot || hasToken ? (
             <ForgotPassword onBack={() => { setShowForgot(false); window.history.replaceState({}, document.title, window.location.pathname); }} />
           ) : (
@@ -333,7 +371,7 @@ export default function App() {
                   </button>
                 )}
                 {b.status === "Completed" && (<button onClick={() => setReviewBookingId(b.id)} className="btn-primary btn-sm">⭐ Rate Job</button>)}
-                {!["Completed", "Cancelled"].includes(b.status) && (<button onClick={() => cancel(b)} className="btn-danger btn-sm">Cancel</button>)}
+                {!["Completed", "Cancelled"].includes(b.status) && b.paymentStatus !== "Refunded" && (<button onClick={() => cancel(b)} className="btn-danger btn-sm">Cancel</button>)}
                 {!["Completed", "Cancelled"].includes(b.status) && b.paymentStatus === "Paid" && (<button onClick={() => openReschedule(b)} className="btn-outline btn-sm" style={{ marginRight: "0.35rem" }}>Reschedule</button>)}
                 {["Assigned", "Accepted", "InProgress"].includes(b.status) && !b.sosTriggeredAtUtc && (
                   <button onClick={() => { setSosTarget(b); setSosReason(""); }} className="btn-danger btn-sm" style={{ background: "#DC2626", fontWeight: 700 }}>🆘 SOS</button>
