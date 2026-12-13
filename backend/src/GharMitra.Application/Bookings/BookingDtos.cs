@@ -48,6 +48,8 @@ public record BookingDto(
     DateTime? SosTriggeredAtUtc,
     string? SosReason,
     DateTime? SosAcknowledgedAtUtc,
+    string? RazorpayPaymentId,
+    DateTime CreatedAtUtc,
     bool IsTest = false);
 
 public record AssignBookingRequest(Guid ProfessionalId);

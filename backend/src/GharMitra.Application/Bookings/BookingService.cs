@@ -114,6 +114,7 @@ public class BookingService : IBookingService
             first.RecurrenceGroupId, first.IsRecurring, first.RecurrenceRule,
             first.RecurrenceIndex, first.RecurrenceCount,
             first.SosTriggeredAtUtc, first.SosReason, first.SosAcknowledgedAtUtc,
+            first.RazorpayPaymentId, first.CreatedAtUtc,
             first.IsTest);
     }
 
@@ -136,6 +137,7 @@ public class BookingService : IBookingService
                 b.RecurrenceGroupId, b.IsRecurring, b.RecurrenceRule,
                 b.RecurrenceIndex, b.RecurrenceCount,
                 b.SosTriggeredAtUtc, b.SosReason, b.SosAcknowledgedAtUtc,
+                b.RazorpayPaymentId, b.CreatedAtUtc,
                 b.IsTest))
             .ToListAsync(ct);
     }
@@ -156,6 +158,7 @@ public class BookingService : IBookingService
                 b.RecurrenceGroupId, b.IsRecurring, b.RecurrenceRule,
                 b.RecurrenceIndex, b.RecurrenceCount,
                 b.SosTriggeredAtUtc, b.SosReason, b.SosAcknowledgedAtUtc,
+                b.RazorpayPaymentId, b.CreatedAtUtc,
                 b.IsTest))
             .ToListAsync(ct);
     }
@@ -235,6 +238,7 @@ public class BookingService : IBookingService
             booking.RecurrenceGroupId, booking.IsRecurring, booking.RecurrenceRule,
             booking.RecurrenceIndex, booking.RecurrenceCount,
             booking.SosTriggeredAtUtc, booking.SosReason, booking.SosAcknowledgedAtUtc,
+            booking.RazorpayPaymentId, booking.CreatedAtUtc,
             booking.IsTest);
     }
 
@@ -285,6 +289,7 @@ public class BookingService : IBookingService
             booking.RecurrenceGroupId, booking.IsRecurring, booking.RecurrenceRule,
             booking.RecurrenceIndex, booking.RecurrenceCount,
             booking.SosTriggeredAtUtc, booking.SosReason, booking.SosAcknowledgedAtUtc,
+            booking.RazorpayPaymentId, booking.CreatedAtUtc,
             booking.IsTest);
     }
 

@@ -9,6 +9,7 @@ import ApplyCoupon from "./ApplyCoupon";
 import ReferAFriend from "./ReferAFriend";
 import SocialLinks from "./SocialLinks";
 import ForgotPassword from "./ForgotPassword";
+import { generateInvoice } from "./lib/invoice";
 
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -53,7 +54,6 @@ export default function App() {
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState("");
 
-  // SOS state
   const [sosTarget, setSosTarget] = useState<BookingDto | null>(null);
   const [sosReason, setSosReason] = useState("");
   const [sosBusy, setSosBusy] = useState(false);
@@ -323,6 +323,15 @@ export default function App() {
               <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", minWidth: "140px" }}>
                 {b.paymentStatus === "Unpaid" && b.status !== "Cancelled" && (<ApplyCoupon bookingId={b.id} originalAmount={b.totalAmount} paid={false} initialCode={initialPromoCode} onChange={({ newAmount }) => { setBookings(prev => prev.map(x => x.id === b.id ? { ...x, totalAmount: newAmount } : x)); }} />)}
                 {b.paymentStatus === "Unpaid" && b.status !== "Cancelled" && (<button onClick={() => handlePay(b)} className="btn-primary btn-sm">Pay Now</button>)}
+                {b.paymentStatus === "Paid" && (
+                  <button
+                    onClick={() => generateInvoice(b, session)}
+                    className="btn-outline btn-sm"
+                    style={{ fontWeight: 600 }}
+                  >
+                    📄 Download Invoice
+                  </button>
+                )}
                 {b.status === "Completed" && (<button onClick={() => setReviewBookingId(b.id)} className="btn-primary btn-sm">⭐ Rate Job</button>)}
                 {!["Completed", "Cancelled"].includes(b.status) && (<button onClick={() => cancel(b)} className="btn-danger btn-sm">Cancel</button>)}
                 {!["Completed", "Cancelled"].includes(b.status) && b.paymentStatus === "Paid" && (<button onClick={() => openReschedule(b)} className="btn-outline btn-sm" style={{ marginRight: "0.35rem" }}>Reschedule</button>)}

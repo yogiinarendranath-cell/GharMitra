@@ -52,6 +52,9 @@ export type BookingDto = {
   sosTriggeredAtUtc?: string | null;
   sosReason?: string | null;
   sosAcknowledgedAtUtc?: string | null;
+  razorpayPaymentId?: string | null;
+  pincode?: string | null;
+  createdAtUtc?: string;
 };
 
 // ───── Referral types ─────
