@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using GharMitra.Application.Bookings;
+using GharMitra.Application.Payments;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,10 +12,12 @@ namespace GharMitra.Api.Controllers;
 public class BookingsController : ControllerBase
 {
     private readonly IBookingService _bookings;
+    private readonly IPaymentService _payments;
 
-    public BookingsController(IBookingService bookings)
+    public BookingsController(IBookingService bookings, IPaymentService payments)
     {
         _bookings = bookings;
+        _payments = payments;
     }
 
     private Guid CurrentUserId =>
@@ -91,6 +94,42 @@ public class BookingsController : ControllerBase
         {
             await _bookings.TriggerSosAsync(CurrentUserId, id, request?.Reason, ct);
             return Ok(new { message = "SOS alert sent. Admin has been notified." });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    // ─── Payment endpoints (restored) ───
+
+    [HttpPost("{id:guid}/pay")]
+    public async Task<ActionResult<PaymentOrderDto>> Pay(
+        Guid id,
+        CancellationToken ct)
+    {
+        try
+        {
+            return Ok(await _payments.CreateOrderAsync(CurrentUserId, id, ct));
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    [HttpPost("{id:guid}/verify-payment")]
+    public async Task<IActionResult> VerifyPayment(
+        Guid id,
+        [FromBody] VerifyPaymentRequest request,
+        CancellationToken ct)
+    {
+        try
+        {
+            var success = await _payments.VerifyPaymentAsync(CurrentUserId, id, request, ct);
+            if (!success)
+                return BadRequest(new { message = "Payment verification failed." });
+            return Ok(new { message = "Payment verified successfully." });
         }
         catch (InvalidOperationException ex)
         {
