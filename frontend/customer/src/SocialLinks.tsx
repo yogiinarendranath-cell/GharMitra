@@ -53,44 +53,28 @@ export default function SocialLinks() {
   ];
 
   return (
-    <div style={{ margin: "1.5rem 0", textAlign: "center" }}>
-      {/* Legal links row */}
-      <div style={{
-        display: "flex",
-        justifyContent: "center",
-        gap: "1.5rem",
-        marginBottom: "1.25rem",
-        fontSize: "0.85rem",
-      }}>
-        <a href="/privacy" style={{ color: "#64748B", textDecoration: "none" }}>Privacy Policy</a>
-        <a href="/terms" style={{ color: "#64748B", textDecoration: "none" }}>Terms of Service</a>
-        <a href="/contact" style={{ color: "#64748B", textDecoration: "none" }}>Contact</a>
-      </div>
-
-      {/* Social icons row */}
-      <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "1.25rem" }}>
-        {links.map(link => (
-          <a
-            key={link.name}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={link.ariaLabel}
-            style={{
-              color: "#64748B",
-              textDecoration: "none",
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              transition: "color 0.2s",
-            }}
-            onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#334155"; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#64748B"; }}
-          >
-            {link.icon}
-          </a>
-        ))}
-      </div>
+    <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "1.25rem" }}>
+      {links.map(link => (
+        <a
+          key={link.name}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={link.ariaLabel}
+          style={{
+            color: "#64748B",
+            textDecoration: "none",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            transition: "color 0.2s",
+          }}
+          onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#334155"; }}
+          onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#64748B"; }}
+        >
+          {link.icon}
+        </a>
+      ))}
     </div>
   );
 }
