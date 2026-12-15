@@ -9,7 +9,6 @@ import ApplyCoupon from "./ApplyCoupon";
 import ReferAFriend from "./ReferAFriend";
 import SocialLinks from "./SocialLinks";
 import ForgotPassword from "./ForgotPassword";
-import FooterMarquee from "./FooterMarquee";
 import { generateInvoice } from "./lib/invoice";
 
 delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -218,7 +217,7 @@ export default function App() {
 
   function logout() { disconnectBookingHub(); setToken(null); setSession(null); setBookings([]); setLive(null); }
 
-  // ─── UNAUTHENTICATED VIEW (hero + login, two-column on desktop) ───
+  // ─── UNAUTHENTICATED VIEW ───
   if (!session) {
     const hasToken = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("token");
     return (
@@ -227,10 +226,9 @@ export default function App() {
         <main>
           <div className="auth-hero-wrap" style={{
             background: "linear-gradient(135deg, #FEF2F2 0%, #FFFFFF 40%, #FFF7ED 100%)",
-            minHeight: "calc(100vh - 80px)",
+            padding: "3rem 1.5rem",
             display: "flex",
-            alignItems: "center",
-            padding: "2rem 1.5rem"
+            alignItems: "center"
           }}>
             <div className="auth-hero-grid">
               <div className="auth-hero-left">
@@ -272,11 +270,7 @@ export default function App() {
                 {showForgot || hasToken ? (
                   <ForgotPassword onBack={() => { setShowForgot(false); window.history.replaceState({}, document.title, window.location.pathname); }} />
                 ) : (
-                  <div className="card" style={{
-                    maxWidth: 420,
-                    margin: "0 auto",
-                    boxShadow: "0 10px 40px rgba(0,0,0,0.08)"
-                  }}>
+                  <div className="card" style={{ maxWidth: 420, margin: "0 auto", boxShadow: "0 10px 40px rgba(0,0,0,0.08)" }}>
                     <h2 style={{ textAlign: "center", marginBottom: "1.5rem" }}>{mode === "login" ? "Welcome Back" : "Create an Account"}</h2>
                     <form onSubmit={submitAuth} style={{ display: "grid", gap: "1rem" }}>
                       {mode === "register" && (
@@ -307,26 +301,25 @@ export default function App() {
           </div>
         </main>
         <footer className="app-footer">
-  <FooterMarquee />
-  <div className="footer-inner-row">
-    <span className="footer-logo">🏠 GharMitra</span>
-    <span className="footer-sep">·</span>
-    <a href="/privacy" className="footer-link">Privacy</a>
-    <span className="footer-sep">·</span>
-    <a href="/terms" className="footer-link">Terms</a>
-    <span className="footer-sep">·</span>
-    <a href="/contact" className="footer-link">Contact</a>
-    <span className="footer-sep">·</span>
-    <span className="footer-social-col"><SocialLinks /></span>
-    <span className="footer-sep">·</span>
-    <span className="footer-copy-col">© 2026 GharMitra</span>
-  </div>
-</footer>
+          <div className="footer-inner-row">
+            <span className="footer-logo">🏠 GharMitra</span>
+            <span className="footer-sep">·</span>
+            <a href="/privacy" className="footer-link">Privacy</a>
+            <span className="footer-sep">·</span>
+            <a href="/terms" className="footer-link">Terms</a>
+            <span className="footer-sep">·</span>
+            <a href="/contact" className="footer-link">Contact</a>
+            <span className="footer-sep">·</span>
+            <span className="footer-social-col"><SocialLinks /></span>
+            <span className="footer-sep">·</span>
+            <span className="footer-copy-col">© 2026 GharMitra</span>
+          </div>
+        </footer>
       </div>
     );
   }
 
-  // ─── AUTHENTICATED VIEW (dashboard) ───
+  // ─── AUTHENTICATED VIEW ───
   return (
     <div className="app-container">
       <header className="app-header">
@@ -515,22 +508,21 @@ export default function App() {
           </div>
         </div>
       )}
-    <footer className="app-footer">
-  <FooterMarquee />
-  <div className="footer-inner-row">
-    <span className="footer-logo">🏠 GharMitra</span>
-    <span className="footer-sep">·</span>
-    <a href="/privacy" className="footer-link">Privacy</a>
-    <span className="footer-sep">·</span>
-    <a href="/terms" className="footer-link">Terms</a>
-    <span className="footer-sep">·</span>
-    <a href="/contact" className="footer-link">Contact</a>
-    <span className="footer-sep">·</span>
-    <span className="footer-social-col"><SocialLinks /></span>
-    <span className="footer-sep">·</span>
-    <span className="footer-copy-col">© 2026 GharMitra</span>
-  </div>
-</footer>
+      <footer className="app-footer">
+        <div className="footer-inner-row">
+          <span className="footer-logo">🏠 GharMitra</span>
+          <span className="footer-sep">·</span>
+          <a href="/privacy" className="footer-link">Privacy</a>
+          <span className="footer-sep">·</span>
+          <a href="/terms" className="footer-link">Terms</a>
+          <span className="footer-sep">·</span>
+          <a href="/contact" className="footer-link">Contact</a>
+          <span className="footer-sep">·</span>
+          <span className="footer-social-col"><SocialLinks /></span>
+          <span className="footer-sep">·</span>
+          <span className="footer-copy-col">© 2026 GharMitra</span>
+        </div>
+      </footer>
     </div>
   );
 }
