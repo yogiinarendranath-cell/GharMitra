@@ -306,7 +306,15 @@ export default function App() {
               </div>
             </div>
           </div>
-        </main>
+               </main>
+      <footer className="app-footer">
+        <div className="footer-inner">
+          <h3>GharMitra</h3>
+          <p>The trusted marketplace for home services in India.</p>
+          <SocialLinks />
+          <div className="footer-bottom">© 2026 GharMitra. All rights reserved.</div>
+        </div>
+      </footer>
       </div>
     );
   }
