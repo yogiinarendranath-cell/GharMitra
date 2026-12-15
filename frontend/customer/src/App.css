@@ -613,3 +613,103 @@ tr:hover td { background: #F9FAFB; }
     justify-content: center;
   }
 }
+/* ─── Horizontal single-row footer ─── */
+.footer-inner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: nowrap;       /* prevent wrapping */
+  padding: 1.25rem 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-brand-col {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.footer-logo {
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.footer-links-col {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1 1 auto;
+  justify-content: center;
+  min-width: 0;
+  flex-wrap: nowrap;        /* don't wrap the links */
+}
+
+.footer-link {
+  color: #9CA3AF;
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+  display: inline-block;
+}
+
+.footer-link:hover {
+  color: var(--primary);
+}
+
+.footer-sep {
+  color: #4B5563;
+  font-size: 0.75rem;
+  user-select: none;
+  line-height: 1;
+}
+
+.footer-social-col {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.footer-social-col > * {
+  flex-shrink: 0;
+}
+
+/* Constrain social icons size regardless of SocialLinks implementation */
+.footer-social-col svg,
+.footer-social-col img,
+.footer-social-col a {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+}
+
+.footer-copy-col {
+  color: #6B7280;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Mobile — stack */
+@media (max-width: 768px) {
+  .footer-inner-row {
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    text-align: center;
+  }
+  .footer-links-col {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .footer-brand-col,
+  .footer-social-col,
+  .footer-copy-col {
+    justify-content: center;
+  }
+}

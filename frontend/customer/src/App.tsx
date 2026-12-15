@@ -9,6 +9,7 @@ import ApplyCoupon from "./ApplyCoupon";
 import ReferAFriend from "./ReferAFriend";
 import SocialLinks from "./SocialLinks";
 import ForgotPassword from "./ForgotPassword";
+import FooterMarquee from "./FooterMarquee";
 import { generateInvoice } from "./lib/invoice";
 
 delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -300,21 +301,22 @@ export default function App() {
             </div>
           </div>
         </main>
-        <footer className="app-footer">
-          <div className="footer-inner-row">
-            <span className="footer-logo">🏠 GharMitra</span>
-            <span className="footer-sep">·</span>
-            <a href="/privacy" className="footer-link">Privacy</a>
-            <span className="footer-sep">·</span>
-            <a href="/terms" className="footer-link">Terms</a>
-            <span className="footer-sep">·</span>
-            <a href="/contact" className="footer-link">Contact</a>
-            <span className="footer-sep">·</span>
-            <span className="footer-social-col"><SocialLinks /></span>
-            <span className="footer-sep">·</span>
-            <span className="footer-copy-col">© 2026 GharMitra</span>
-          </div>
-        </footer>
+       <footer className="app-footer">
+  <FooterMarquee />
+  <div className="footer-inner-row">
+    <span className="footer-logo">🏠 GharMitra</span>
+    <span className="footer-sep">·</span>
+    <a href="/privacy" className="footer-link">Privacy</a>
+    <span className="footer-sep">·</span>
+    <a href="/terms" className="footer-link">Terms</a>
+    <span className="footer-sep">·</span>
+    <a href="/contact" className="footer-link">Contact</a>
+    <span className="footer-sep">·</span>
+    <span className="footer-social-col"><SocialLinks /></span>
+    <span className="footer-sep">·</span>
+    <span className="footer-copy-col">© 2026 GharMitra</span>
+  </div>
+</footer>
       </div>
     );
   }
@@ -508,21 +510,22 @@ export default function App() {
           </div>
         </div>
       )}
-      <footer className="app-footer">
-        <div className="footer-inner-row">
-          <span className="footer-logo">🏠 GharMitra</span>
-          <span className="footer-sep">·</span>
-          <a href="/privacy" className="footer-link">Privacy</a>
-          <span className="footer-sep">·</span>
-          <a href="/terms" className="footer-link">Terms</a>
-          <span className="footer-sep">·</span>
-          <a href="/contact" className="footer-link">Contact</a>
-          <span className="footer-sep">·</span>
-          <span className="footer-social-col"><SocialLinks /></span>
-          <span className="footer-sep">·</span>
-          <span className="footer-copy-col">© 2026 GharMitra</span>
-        </div>
-      </footer>
+     <footer className="app-footer">
+  <FooterMarquee />
+  <div className="footer-inner-row">
+    <span className="footer-logo">🏠 GharMitra</span>
+    <span className="footer-sep">·</span>
+    <a href="/privacy" className="footer-link">Privacy</a>
+    <span className="footer-sep">·</span>
+    <a href="/terms" className="footer-link">Terms</a>
+    <span className="footer-sep">·</span>
+    <a href="/contact" className="footer-link">Contact</a>
+    <span className="footer-sep">·</span>
+    <span className="footer-social-col"><SocialLinks /></span>
+    <span className="footer-sep">·</span>
+    <span className="footer-copy-col">© 2026 GharMitra</span>
+  </div>
+</footer>
     </div>
   );
 }
