@@ -314,7 +314,7 @@ export default function App() {
     <span className="footer-sep">·</span>
     <span className="footer-social-col"><SocialLinks /></span>
     <span className="footer-sep">·</span>
-    <span className="footer-copy-col">© 2026 GharMitra</span>
+    <span className="footer-copy-col">© 2026 GharMitra.</span>
   </div>
 </footer>
       </div>
@@ -523,7 +523,7 @@ export default function App() {
     <span className="footer-sep">·</span>
     <span className="footer-social-col"><SocialLinks /></span>
     <span className="footer-sep">·</span>
-    <span className="footer-copy-col">© 2026 GharMitra</span>
+    <span className="footer-copy-col">© 2026 GharMitra.com All rights reserved.</span>
   </div>
 </footer>
     </div>
