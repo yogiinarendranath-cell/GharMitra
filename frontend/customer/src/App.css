@@ -478,3 +478,138 @@ tr:hover td { background: #F9FAFB; }
     justify-content: flex-end;
   }
 }
+/* ─── Footer Marquee (scrolling banner) ─── */
+.footer-marquee {
+  overflow: hidden;
+  background: linear-gradient(90deg, #DC2626 0%, #EA580C 100%);
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  position: relative;
+}
+
+.footer-marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: footer-marquee-scroll 40s linear infinite;
+  will-change: transform;
+}
+
+.footer-marquee:hover .footer-marquee-track {
+  animation-play-state: paused;
+}
+
+.footer-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0 1.25rem;
+  letter-spacing: 0.2px;
+}
+
+.footer-marquee-icon {
+  font-size: 1rem;
+}
+
+.footer-marquee-dot {
+  opacity: 0.6;
+  margin-left: 0.5rem;
+}
+
+@keyframes footer-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ─── Horizontal single-row footer ─── */
+.footer-inner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 1.25rem 1rem;
+}
+
+.footer-brand-col {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.footer-logo {
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.footer-links-col {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 auto;
+  justify-content: center;
+  min-width: 0;
+}
+
+.footer-link {
+  color: #9CA3AF;
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: var(--primary);
+}
+
+.footer-sep {
+  color: #4B5563;
+  font-size: 0.75rem;
+  user-select: none;
+}
+
+.footer-social-col {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.footer-social-col svg,
+.footer-social-col img,
+.footer-social-col a {
+  width: 22px;
+  height: 22px;
+}
+
+.footer-copy-col {
+  color: #6B7280;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Mobile — stack footer into 2 rows */
+@media (max-width: 768px) {
+  .footer-inner-row {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  .footer-links-col {
+    justify-content: center;
+  }
+
+  .footer-brand-col,
+  .footer-social-col,
+  .footer-copy-col {
+    justify-content: center;
+  }
+}

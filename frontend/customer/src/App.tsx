@@ -9,6 +9,7 @@ import ApplyCoupon from "./ApplyCoupon";
 import ReferAFriend from "./ReferAFriend";
 import SocialLinks from "./SocialLinks";
 import ForgotPassword from "./ForgotPassword";
+import FooterMarquee from "./FooterMarquee";
 import { generateInvoice } from "./lib/invoice";
 
 delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -232,7 +233,6 @@ export default function App() {
             padding: "2rem 1.5rem"
           }}>
             <div className="auth-hero-grid">
-              {/* LEFT: hero text */}
               <div className="auth-hero-left">
                 <div style={{
                   display: "inline-block",
@@ -268,7 +268,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* RIGHT: login form */}
               <div className="auth-login-wrap">
                 {showForgot || hasToken ? (
                   <ForgotPassword onBack={() => { setShowForgot(false); window.history.replaceState({}, document.title, window.location.pathname); }} />
@@ -306,15 +305,28 @@ export default function App() {
               </div>
             </div>
           </div>
-               </main>
-      <footer className="app-footer">
-        <div className="footer-inner">
-          <h3>GharMitra</h3>
-          <p>The trusted marketplace for home services in India.</p>
-          <SocialLinks />
-          <div className="footer-bottom">© 2026 GharMitra. All rights reserved.</div>
-        </div>
-      </footer>
+        </main>
+        <footer className="app-footer">
+          <FooterMarquee />
+          <div className="footer-inner footer-inner-row">
+            <div className="footer-brand-col">
+              <span className="footer-logo">🏠 GharMitra</span>
+            </div>
+            <div className="footer-links-col">
+              <a href="/privacy" className="footer-link">Privacy</a>
+              <span className="footer-sep">·</span>
+              <a href="/terms" className="footer-link">Terms</a>
+              <span className="footer-sep">·</span>
+              <a href="/contact" className="footer-link">Contact</a>
+            </div>
+            <div className="footer-social-col">
+              <SocialLinks />
+            </div>
+            <div className="footer-copy-col">
+              © 2026 GharMitra
+            </div>
+          </div>
+        </footer>
       </div>
     );
   }
@@ -386,11 +398,7 @@ export default function App() {
                 {b.paymentStatus === "Unpaid" && b.status !== "Cancelled" && (<ApplyCoupon bookingId={b.id} originalAmount={b.totalAmount} paid={false} initialCode={initialPromoCode} onChange={({ newAmount }) => { setBookings(prev => prev.map(x => x.id === b.id ? { ...x, totalAmount: newAmount } : x)); }} />)}
                 {b.paymentStatus === "Unpaid" && b.status !== "Cancelled" && (<button onClick={() => handlePay(b)} className="btn-primary btn-sm">Pay Now</button>)}
                 {b.paymentStatus === "Paid" && (
-                  <button
-                    onClick={() => generateInvoice(b, session)}
-                    className="btn-outline btn-sm"
-                    style={{ fontWeight: 600 }}
-                  >
+                  <button onClick={() => generateInvoice(b, session)} className="btn-outline btn-sm" style={{ fontWeight: 600 }}>
                     📄 Download Invoice
                   </button>
                 )}
@@ -513,11 +521,24 @@ export default function App() {
         </div>
       )}
       <footer className="app-footer">
-        <div className="footer-inner">
-          <h3>GharMitra</h3>
-          <p>The trusted marketplace for home services in India.</p>
-          <SocialLinks />
-          <div className="footer-bottom">© 2026 GharMitra. All rights reserved.</div>
+        <FooterMarquee />
+        <div className="footer-inner footer-inner-row">
+          <div className="footer-brand-col">
+            <span className="footer-logo">🏠 GharMitra</span>
+          </div>
+          <div className="footer-links-col">
+            <a href="/privacy" className="footer-link">Privacy</a>
+            <span className="footer-sep">·</span>
+            <a href="/terms" className="footer-link">Terms</a>
+            <span className="footer-sep">·</span>
+            <a href="/contact" className="footer-link">Contact</a>
+          </div>
+          <div className="footer-social-col">
+            <SocialLinks />
+          </div>
+          <div className="footer-copy-col">
+            © 2026 GharMitra
+          </div>
         </div>
       </footer>
     </div>
