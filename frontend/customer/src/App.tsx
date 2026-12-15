@@ -217,94 +217,101 @@ export default function App() {
 
   function logout() { disconnectBookingHub(); setToken(null); setSession(null); setBookings([]); setLive(null); }
 
+  // ─── UNAUTHENTICATED VIEW (hero + login, two-column on desktop) ───
   if (!session) {
     const hasToken = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("token");
     return (
       <div className="app-container">
         <header className="app-header"><div className="header-inner"><a href="#" className="logo">🏠 GharMitra</a><div className="header-nav"><button className="btn-outline" onClick={() => setMode("login")}>Sign In</button></div></div></header>
         <main>
-          <div className="hero-main" style={{
+          <div className="auth-hero-wrap" style={{
             background: "linear-gradient(135deg, #FEF2F2 0%, #FFFFFF 40%, #FFF7ED 100%)",
-            padding: "4rem 1.5rem 3rem",
-            borderRadius: "0 0 24px 24px",
-            textAlign: "center",
-            marginBottom: "2rem"
+            minHeight: "calc(100vh - 80px)",
+            display: "flex",
+            alignItems: "center",
+            padding: "2rem 1.5rem"
           }}>
-            <div style={{
-              display: "inline-block",
-              padding: "0.4rem 1rem",
-              background: "#FFEDD5",
-              color: "#EA580C",
-              borderRadius: "999px",
-              fontSize: "0.8rem",
-              fontWeight: 600,
-              marginBottom: "1rem",
-              border: "1px solid #FED7AA"
-            }}>
-              ✨ Trusted home services in Pune
+            <div className="auth-hero-grid">
+              {/* LEFT: hero text */}
+              <div className="auth-hero-left">
+                <div style={{
+                  display: "inline-block",
+                  padding: "0.4rem 1rem",
+                  background: "#FFEDD5",
+                  color: "#EA580C",
+                  borderRadius: "999px",
+                  fontSize: "0.8rem",
+                  fontWeight: 600,
+                  marginBottom: "1.5rem",
+                  border: "1px solid #FED7AA"
+                }}>
+                  ✨ Trusted home services in Pune
+                </div>
+                <h1 className="auth-hero-title">
+                  Get House Help in{" "}
+                  <span style={{
+                    background: "linear-gradient(135deg, #DC2626 0%, #EA580C 100%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text"
+                  }}>
+                    10 min
+                  </span>
+                </h1>
+                <p className="auth-hero-subtitle">
+                  Trained, verified experts for home cleaning, dishwashing, laundry, and more — at your door in about 10 minutes.
+                </p>
+                <div className="auth-hero-trust">
+                  <div>✅ Aadhaar-verified pros</div>
+                  <div>💰 Fixed pricing</div>
+                  <div>↩️ 24h refund policy</div>
+                </div>
+              </div>
+
+              {/* RIGHT: login form */}
+              <div className="auth-login-wrap">
+                {showForgot || hasToken ? (
+                  <ForgotPassword onBack={() => { setShowForgot(false); window.history.replaceState({}, document.title, window.location.pathname); }} />
+                ) : (
+                  <div className="card" style={{
+                    maxWidth: 420,
+                    margin: "0 auto",
+                    boxShadow: "0 10px 40px rgba(0,0,0,0.08)"
+                  }}>
+                    <h2 style={{ textAlign: "center", marginBottom: "1.5rem" }}>{mode === "login" ? "Welcome Back" : "Create an Account"}</h2>
+                    <form onSubmit={submitAuth} style={{ display: "grid", gap: "1rem" }}>
+                      {mode === "register" && (
+                        <>
+                          <input value={fullName} onChange={e => setFullName(e.target.value)} placeholder="Full name" required />
+                          <input value={phoneNumber} onChange={e => setPhoneNumber(e.target.value)} placeholder="Phone (+919876543210)" required />
+                          <input value={city} onChange={e => setCity(e.target.value)} placeholder="City" required />
+                        </>
+                      )}
+                      <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" required />
+                      <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" required />
+                      {mode === "login" && (
+                        <p style={{ textAlign: "right", margin: 0, fontSize: "0.85rem" }}>
+                          <span style={{ color: "var(--primary)", cursor: "pointer", fontWeight: 600 }} onClick={() => setShowForgot(true)}>Forgot Password?</span>
+                        </p>
+                      )}
+                      <button type="submit" className="btn-primary" style={{ padding: "0.8rem" }}>{mode === "login" ? "Sign In" : "Create Account"}</button>
+                    </form>
+                    <p style={{ textAlign: "center", marginTop: "1rem", fontSize: "0.9rem" }}>
+                      {mode === "login" ? "New here? " : "Already have an account? "}
+                      <span style={{ color: "var(--primary)", cursor: "pointer", fontWeight: 600 }} onClick={() => setMode(mode === "login" ? "register" : "login")}>{mode === "login" ? "Create an account" : "Sign In"}</span>
+                    </p>
+                    {error && <p style={{ color: "var(--danger)", marginTop: "1rem", textAlign: "center" }}>{error}</p>}
+                  </div>
+                )}
+              </div>
             </div>
-            <h1 style={{
-              fontSize: "2.2rem",
-              fontWeight: 800,
-              letterSpacing: "-0.5px",
-              lineHeight: 1.15,
-              marginBottom: "1rem",
-              color: "#111827"
-            }}>
-              Get House Help in{" "}
-              <span style={{
-                background: "linear-gradient(135deg, #DC2626 0%, #EA580C 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text"
-              }}>
-                10 min
-              </span>
-            </h1>
-            <p style={{
-              fontSize: "1rem",
-              color: "#6B7280",
-              lineHeight: 1.6,
-              maxWidth: "500px",
-              margin: "0 auto"
-            }}>
-              Trained, verified experts for home cleaning, dishwashing, laundry, and more — at your door in about 10 minutes.
-            </p>
           </div>
-          {showForgot || hasToken ? (
-            <ForgotPassword onBack={() => { setShowForgot(false); window.history.replaceState({}, document.title, window.location.pathname); }} />
-          ) : (
-            <div className="card" style={{ maxWidth: 400, margin: "0 auto" }}>
-              <h2 style={{ textAlign: "center", marginBottom: "1.5rem" }}>{mode === "login" ? "Welcome Back" : "Create an Account"}</h2>
-              <form onSubmit={submitAuth} style={{ display: "grid", gap: "1rem" }}>
-                {mode === "register" && (
-                  <>
-                    <input value={fullName} onChange={e => setFullName(e.target.value)} placeholder="Full name" required />
-                    <input value={phoneNumber} onChange={e => setPhoneNumber(e.target.value)} placeholder="Phone (+919876543210)" required />
-                    <input value={city} onChange={e => setCity(e.target.value)} placeholder="City" required />
-                  </>
-                )}
-                <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" required />
-                <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" required />
-                {mode === "login" && (
-                  <p style={{ textAlign: "right", margin: 0, fontSize: "0.85rem" }}>
-                    <span style={{ color: "var(--primary)", cursor: "pointer", fontWeight: 600 }} onClick={() => setShowForgot(true)}>Forgot Password?</span>
-                  </p>
-                )}
-                <button type="submit" className="btn-primary" style={{ padding: "0.8rem" }}>{mode === "login" ? "Sign In" : "Create Account"}</button>
-              </form>
-              <p style={{ textAlign: "center", marginTop: "1rem", fontSize: "0.9rem" }}>
-                {mode === "login" ? "New here? " : "Already have an account? "}
-                <span style={{ color: "var(--primary)", cursor: "pointer", fontWeight: 600 }} onClick={() => setMode(mode === "login" ? "register" : "login")}>{mode === "login" ? "Create an account" : "Sign In"}</span>
-              </p>
-              {error && <p style={{ color: "var(--danger)", marginTop: "1rem", textAlign: "center" }}>{error}</p>}
-            </div>
-          )}
         </main>
       </div>
     );
   }
 
+  // ─── AUTHENTICATED VIEW (dashboard) ───
   return (
     <div className="app-container">
       <header className="app-header">

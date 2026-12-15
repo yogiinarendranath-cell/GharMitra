@@ -150,6 +150,7 @@ tr:hover td { background: #F9FAFB; }
 .booking-item:last-child { border-bottom: none; }
 .booking-info h4 { font-size: 1.05rem; margin-bottom: 0.25rem; color: var(--text-main); }
 .booking-meta { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.5rem; }
+
 /* --- SNABBIT-INSPIRED HERO & LANDING --- */
 .hero-main {
   background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=1920') center/cover;
@@ -239,6 +240,7 @@ tr:hover td { background: #F9FAFB; }
 }
 .service-card-overlay h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
 .service-card-overlay p { font-size: 0.9rem; opacity: 0.9; }
+
 /* --- FULL WIDTH SERVICE GRID --- */
 .service-grid-full {
   display: grid;
@@ -268,6 +270,7 @@ tr:hover td { background: #F9FAFB; }
   from { transform: translateY(20px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
+
 /* ───── MOBILE NAVIGATION ───── */
 @media (max-width: 768px) {
   .header-inner {
@@ -357,7 +360,6 @@ tr:hover td { background: #F9FAFB; }
 
 /* ═══════════════════════════════════════════════════════════ */
 /* FIX — Rate Job button overflow on mobile                    */
-/* Booking row items must wrap when content is too wide        */
 /* ═══════════════════════════════════════════════════════════ */
 
 @media (max-width: 640px) {
@@ -383,13 +385,96 @@ tr:hover td { background: #F9FAFB; }
     min-width: 0;
   }
   
-  /* Also handle cases where action buttons are direct children */
   .booking-item button {
     white-space: nowrap;
   }
   
-  /* Map: prevent leaflet from overflowing */
   .leaflet-container {
     max-width: 100% !important;
+  }
+}
+
+/* ─── Auth hero two-column layout ─── */
+.auth-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .auth-hero-grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+  }
+}
+
+.auth-hero-left {
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .auth-hero-left {
+    text-align: left;
+  }
+}
+
+.auth-hero-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+  color: #111827;
+}
+
+@media (min-width: 900px) {
+  .auth-hero-title {
+    font-size: 3.2rem;
+    letter-spacing: -1px;
+  }
+}
+
+.auth-hero-subtitle {
+  font-size: 1.05rem;
+  color: #6B7280;
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0 auto 2rem;
+}
+
+@media (min-width: 900px) {
+  .auth-hero-subtitle {
+    font-size: 1.15rem;
+    margin: 0 0 2rem 0;
+  }
+}
+
+.auth-hero-trust {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: #4B5563;
+}
+
+@media (min-width: 900px) {
+  .auth-hero-trust {
+    justify-content: flex-start;
+  }
+}
+
+.auth-login-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 900px) {
+  .auth-login-wrap {
+    justify-content: flex-end;
   }
 }
